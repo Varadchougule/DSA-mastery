@@ -12,7 +12,7 @@ public:
         findParent(v,parent);
 
         if(u != v){
-            parent[v] = u;
+            parent[u] = v;
         }
     }
     vector<bool> friendRequests(int n, vector<vector<int>>& restrictions, vector<vector<int>>& requests) {
