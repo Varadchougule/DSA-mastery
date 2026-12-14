@@ -10,8 +10,6 @@ public:
             for(int j = 1;j < m-1;j++){
                 if(grid[i][j] && grid[i+1][j] && grid[i+1][j-1] && grid[i+1][j+1]){
                     dp[i][j] = 1 + min({dp[i+1][j],dp[i+1][j-1],dp[i+1][j+1]});
-                }
-                if(grid[i][j]){
                     ans += dp[i][j] - 1;
                 }
             }
@@ -23,8 +21,6 @@ public:
             for(int j = 1;j < m-1;j++){
                 if(grid[i][j] && grid[i-1][j] && grid[i-1][j-1] && grid[i-1][j+1]){
                     dp[i][j] = 1 + min({dp[i-1][j],dp[i-1][j-1],dp[i-1][j+1]});
-                }
-                if(grid[i][j]){
                     ans += dp[i][j] - 1;
                 }
             }
