@@ -1,42 +1,16 @@
 class Solution {
 public:
     int flipLights(int n, int presses) {
-        string intials(n,'1');
+        if (presses == 0) return 1;
+        if (n == 1) return 2;
 
-        unordered_set<string>states;
-        states.insert(intials);
-
-        for(int step = 0; step < presses;step++){
-            unordered_set<string>nextStates;
-
-            for(string s : states){
-                string a = s;
-                for(int i = 0;i < n;i++){
-                    a[i] = (a[i] == '1') ? '0' : '1';
-                }
-
-                nextStates.insert(a);
-                string b = s;
-                for(int i = 1;i < n;i+=2){
-                    b[i] = (b[i] == '1') ? '0' : '1';
-                }
-
-                nextStates.insert(b);
-                string c = s;
-                for(int i = 0;i < n;i+=2){
-                    c[i] = (c[i] == '1') ? '0' : '1';
-                }
-
-                nextStates.insert(c);
-                string d = s;
-                for(int i = 0;i < n;i+=3){
-                    d[i] = (d[i] == '1') ? '0' : '1';
-                }
-                nextStates.insert(d);
-            }
-            states = nextStates;
+        if (n == 2) {
+            return presses == 1 ? 3 : 4;
         }
 
-        return states.size();
+        if (presses == 1) return 4;
+        if (presses == 2) return 7;
+
+        return 8;
     }
 };
